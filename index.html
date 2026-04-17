@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shobhit | MIS Executive</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0b0c10;
+      --surface: #13141a;
+      --card: #1a1b24;
+      --gold: #c9a84c;
+      --gold-light: #e8c87a;
+      --cream: #f2ead8;
+      --muted: #6b6d7a;
+      --text: #e8e6df;
+      --accent: #2a5c8a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.6;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 8vw 4rem;
+      overflow: hidden;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+      top: -100px; right: -100px;
+      pointer-events: none;
+    }
+
+    .hero-glow2 {
+      position: absolute;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(42,92,138,0.14) 0%, transparent 70%);
+      bottom: -50px; left: 5vw;
+      pointer-events: none;
+    }
+
+    .label {
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.2s forwards;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--cream);
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.4s forwards;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-role {
+      margin-top: 1.5rem;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--muted);
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.6s forwards;
+    }
+
+    .hero-desc {
+      margin-top: 1rem;
+      max-width: 540px;
+      font-size: 1rem;
+      color: #9a9aa8;
+      line-height: 1.8;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.75s forwards;
+    }
+
+    .hero-cta {
+      margin-top: 2.5rem;
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.9s forwards;
+    }
+
+    .btn {
+      padding: 0.8rem 2rem;
+      border-radius: 2px;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #0b0c10;
+      border: none;
+      font-weight: 500;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,0.3); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid rgba(242,234,216,0.25);
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+    /* ── DECORATIVE LINE ── */
+    .divider {
+      width: 80px; height: 1px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin: 5rem auto;
+    }
+
+    /* ── SECTION ── */
+    section { padding: 5rem 8vw; position: relative; z-index: 1; }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 3rem;
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: flex; flex-wrap: wrap; gap: 0.7rem;
+      max-width: 700px;
+    }
+
+    .skill-tag {
+      padding: 0.4rem 1rem;
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 2px;
+      font-size: 0.82rem;
+      color: #bbb;
+      letter-spacing: 0.05em;
+      transition: all 0.25s;
+    }
+    .skill-tag:hover { border-color: var(--gold); color: var(--gold-light); background: rgba(201,168,76,0.06); }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 4px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      text-decoration: none;
+      display: block;
+      color: inherit;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--accent));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(201,168,76,0.2);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    .project-card:hover::before { transform: scaleX(1); }
+
+    .card-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 900;
+      color: rgba(201,168,76,0.1);
+      line-height: 1;
+      margin-bottom: 1rem;
+      transition: color 0.3s;
+    }
+    .project-card:hover .card-number { color: rgba(201,168,76,0.2); }
+
+    .card-tag {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 0.8rem;
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-link {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex; align-items: center; gap: 0.4rem;
+      text-decoration: none;
+      transition: gap 0.2s;
+    }
+    .project-card:hover .card-link { gap: 0.8rem; }
+
+    /* ── CONTACT ── */
+    .contact-box {
+      background: var(--card);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 4px;
+      padding: 3rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .contact-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-info p { color: var(--muted); font-size: 0.95rem; }
+
+    .contact-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    footer span { color: var(--gold); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 8vw;
+      background: rgba(11,12,16,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--gold-light);
+      letter-spacing: 0.05em;
+    }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .contact-box { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Shobhit</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="about">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <p class="label">Management Information Systems</p>
+  <h1>Shobhit<br/><em>Portfolio</em></h1>
+  <p class="hero-role">MIS Executive &nbsp;·&nbsp; Data & Operations Specialist</p>
+  <p class="hero-desc">
+    Transforming raw data into actionable insights. I build dashboards, automate workflows, and drive operational excellence through smart reporting systems.
+  </p>
+  <div class="hero-cta">
+    <a href="#projects" class="btn btn-primary">View Projects</a>
+    <a href="#contact" class="btn btn-outline">Get in Touch</a>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label reveal">Expertise</p>
+  <h2 class="section-title reveal">Skills & Tools</h2>
+  <div class="skills-grid reveal">
+    <span class="skill-tag">Microsoft Excel</span>
+    <span class="skill-tag">Power BI</span>
+    <span class="skill-tag">SQL</span>
+    <span class="skill-tag">MIS Reporting</span>
+    <span class="skill-tag">Data Analysis</span>
+    <span class="skill-tag">Dashboard Design</span>
+    <span class="skill-tag">VBA / Macros</span>
+    <span class="skill-tag">ERP Systems</span>
+    <span class="skill-tag">Google Sheets</span>
+    <span class="skill-tag">Python (Basics)</span>
+    <span class="skill-tag">Process Automation</span>
+    <span class="skill-tag">KPI Tracking</span>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label reveal">Work</p>
+  <h2 class="section-title reveal">Featured Projects</h2>
+
+  <div class="projects-grid">
+
+    <!-- Card 1 — EDIT: Replace # with your actual project link -->
+    <a href="#" target="_blank" class="project-card reveal">
+      <div class="card-number">01</div>
+      <div class="card-tag">Dashboard</div>
+      <div class="card-title">Sales MIS Dashboard</div>
+      <p class="card-desc">An interactive Excel + Power BI dashboard tracking daily sales, target vs. achievement, and regional performance KPIs in real time.</p>
+      <span class="card-link">View Project →</span>
+    </a>
+
+    <!-- Card 2 — EDIT: Replace # with your actual project link -->
+    <a href="#" target="_blank" class="project-card reveal">
+      <div class="card-number">02</div>
+      <div class="card-tag">Automation</div>
+      <div class="card-title">Automated MIS Report</div>
+      <p class="card-desc">VBA macro-driven auto-report that pulls data from multiple sheets, formats, and emails daily MIS reports to stakeholders — zero manual effort.</p>
+      <span class="card-link">View Project →</span>
+    </a>
+
+    <!-- Card 3 — EDIT: Replace # with your actual project link -->
+    <a href="#" target="_blank" class="project-card reveal">
+      <div class="card-number">03</div>
+      <div class="card-tag">Analytics</div>
+      <div class="card-title">Inventory Analysis Tool</div>
+      <p class="card-desc">SQL-based inventory tracking system with aging analysis, stock movement reports, and automated alerts for dead stock and low inventory levels.</p>
+      <span class="card-link">View Project →</span>
+    </a>
+
+    <!-- Card 4 — EDIT: Replace # with your actual project link -->
+    <a href="#" target="_blank" class="project-card reveal">
+      <div class="card-number">04</div>
+      <div class="card-tag">Reporting</div>
+      <div class="card-title">HR Attrition Report</div>
+      <p class="card-desc">Monthly HR attrition and headcount MIS report with trend analysis, department-wise breakdowns, and visual charts for leadership review.</p>
+      <span class="card-link">View Project →</span>
+    </a>
+
+    <!-- Card 5 — EDIT: Replace # with your actual project link -->
+    <a href="#" target="_blank" class="project-card reveal">
+      <div class="card-number">05</div>
+      <div class="card-tag">Data</div>
+      <div class="card-title">Financial Variance Tracker</div>
+      <p class="card-desc">A dynamic budget vs. actual expense tracker with variance flagging, department-level drilldown, and monthly trend visualization.</p>
+      <span class="card-link">View Project →</span>
+    </a>
+
+    <!-- Card 6 — EDIT: Replace # with your actual project link -->
+    <a href="#" target="_blank" class="project-card reveal">
+      <div class="card-number">06</div>
+      <div class="card-tag">Operations</div>
+      <div class="card-title">Operations KPI Scorecard</div>
+      <p class="card-desc">Weekly operations scorecard aggregating logistics, warehouse, and dispatch KPIs — built on Google Sheets with live data feeds and conditional formatting.</p>
+      <span class="card-link">View Project →</span>
+    </a>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-box reveal">
+    <div class="contact-info">
+      <h3>Let's Connect</h3>
+      <p>Open to collaborations, freelance MIS projects, and opportunities.</p>
+    </div>
+    <div class="contact-links">
+      <!-- EDIT: Replace with your actual email / LinkedIn / GitHub links -->
+      <a href="mailto:shobhitbisht@gmail.com" class="btn btn-primary">Email Me</a>
+      <a href="tel:+919990808075" class="btn btn-outline">Call Me</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Crafted by <span>Shobhit</span> &nbsp;·&nbsp; MIS Executive &nbsp;·&nbsp; 2026
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
